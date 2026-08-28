@@ -1,0 +1,249 @@
+# ============================================================
+# PROJECT IDENTITY
+# ============================================================
+project:
+  # Short repository/project name.
+  name: "flotation-soft-sensor"
+
+  # Human-readable model name used in metadata and MLflow Registry.
+  model_name: "flotation-lstm-soft-sensor"
+
+  # Public version displayed by the Streamlit dashboard.
+  model_version: "1.0.0"
+
+  # Fixed seed used by Python, NumPy, and TensorFlow.
+  random_seed: 42
+
+# ============================================================
+# ORIGINAL HOURLY DATA
+# ============================================================
+data:
+  # CSV location relative to the repository root.
+  file_path: "data/MiningProcess_hourly_mean_paper_window_maindata.csv"
+
+  # Name of the time column in the CSV.
+  timestamp_column: "Timestamps"
+
+  # Expected time difference between consecutive rows.
+  sampling_interval_hours: 1
+
+  # Ordered process inputs supplied to the process scaler and LSTM.
+  process_features:
+    - "% Iron Feed"
+    - "% Silica Feed"
+    - "Starch Flow"
+    - "Amina Flow"
+    - "Ore Pulp Flow"
+    - "Ore Pulp pH"
+    - "Ore Pulp Density"
+    - "Flotation Column 01 Air Flow"
+    - "Flotation Column 02 Air Flow"
+    - "Flotation Column 03 Air Flow"
+    - "Flotation Column 04 Air Flow"
+    - "Flotation Column 05 Air Flow"
+    - "Flotation Column 06 Air Flow"
+    - "Flotation Column 07 Air Flow"
+    - "Flotation Column 01 Level"
+    - "Flotation Column 02 Level"
+    - "Flotation Column 03 Level"
+    - "Flotation Column 04 Level"
+    - "Flotation Column 05 Level"
+    - "Flotation Column 06 Level"
+    - "Flotation Column 07 Level"
+
+  # Ordered quality variables predicted by the LSTM.
+  target_columns:
+    - "% Iron Concentrate"
+    - "% Silica Concentrate"
+
+# ============================================================
+# SUPERVISED SEQUENCE DEFINITION
+# ============================================================
+sequence:
+  # Number of previous hourly rows in one LSTM input window.
+  lookback_hours: 6
+
+  # Predict one hour after the end of the input window.
+  prediction_horizon_hours: 1
+
+  # Include the two previously measured quality values as model inputs.
+  use_previous_targets: true
+
+# ============================================================
+# CHRONOLOGICAL DATA SPLIT
+# ============================================================
+split:
+  # Time-series rows are never randomly shuffled across splits.
+  method: "chronological"
+
+  # First 70% of sequences are used for model fitting.
+  train_fraction: 0.70
+
+  # Next 15% of sequences are used for model selection.
+  validation_fraction: 0.15
+
+  # Final 15% of sequences remain held out for final evaluation.
+  test_fraction: 0.15
+
+# ============================================================
+# SCALING
+# ============================================================
+scaling:
+  # MinMaxScaler is used for process and target variables.
+  method: "minmax"
+
+  # Lower scaled value.
+  minimum: 0.0
+
+  # Upper scaled value.
+  maximum: 1.0
+
+  # Scalers must not learn from validation or test rows.
+  fit_on_training_data_only: true
+
+# ============================================================
+# LSTM ARCHITECTURE
+# ============================================================
+model:
+  # This project uses a stacked long short-term memory network.
+  type: "LSTM"
+
+  # Three LSTM layers, each with 30 hidden units.
+  lstm_units:
+    - 30
+    - 30
+    - 30
+
+  # Two output neurons: iron concentrate and silica concentrate.
+  output_units: 2
+
+  # Linear output is suitable for continuous regression targets.
+  output_activation: "linear"
+
+  # No dropout in the original uploaded configuration.
+  dropout: 0.0
+
+# ============================================================
+# TRAINING
+# ============================================================
+training:
+  # Maximum number of training epochs.
+  epochs: 100
+
+  # Number of sequences in one gradient update.
+  batch_size: 32
+
+  # Optimizer name retained for readable configuration metadata.
+  optimizer: "adam"
+
+  # Adam step size.
+  learning_rate: 0.001
+
+  # Mean-squared error regression loss.
+  loss: "mean_squared_error"
+
+  # Preserve chronological order inside every epoch.
+  shuffle: false
+
+# ============================================================
+# EARLY STOPPING AND MODEL CHECKPOINT
+# ============================================================
+early_stopping:
+  # Stop training when validation loss no longer improves.
+  enabled: true
+
+  # Quantity monitored by early stopping and model checkpointing.
+  monitor: "val_loss"
+
+  # Number of non-improving epochs allowed before stopping.
+  patience: 15
+
+  # Restore the best validation-loss weights at the end of training.
+  restore_best_weights: true
+
+# ============================================================
+# GENERATED FILES
+# ============================================================
+artifacts:
+  # Working files created by validation, preparation, training, and evaluation.
+  directory: "artifacts"
+
+  # Approved files copied here by promote_model.py.
+  production_directory: "artifacts/production"
+
+  # Chronological train/validation/test arrays.
+  prepared_data_file: "prepared_sequences.npz"
+
+  # Best Keras checkpoint.
+  model_file: "flotation_lstm.keras"
+
+  # Fitted scaler for the 21 process variables.
+  process_scaler_file: "process_scaler.joblib"
+
+  # Fitted scaler for the two quality variables.
+  target_scaler_file: "target_scaler.joblib"
+
+  # Exact ordered inputs, targets, and sequence settings.
+  feature_schema_file: "feature_schema.json"
+
+  # Training-only input ranges used by the dashboard demonstration.
+  training_feature_profile_file: "training_feature_profile.json"
+
+  # Machine-readable output of validate_data.py.
+  data_validation_report_file: "data_validation_report.json"
+
+  # Chronological split sizes and timestamps.
+  split_summary_file: "split_summary.json"
+
+  # Model structure, best epoch, and training summary.
+  training_metadata_file: "training_metadata.json"
+
+  # Run ID that connects local files to the MLflow experiment.
+  mlflow_run_file: "mlflow_run.json"
+
+  # Final held-out model metrics.
+  metrics_file: "metrics.json"
+
+  # Full actual-versus-predicted test table.
+  predictions_file: "test_predictions.csv"
+
+  # Test table replayed by the public Streamlit dashboard.
+  replay_file: "test_replay.csv"
+
+  # Per-epoch training and validation losses.
+  training_history_file: "training_history.csv"
+
+# ============================================================
+# LOCAL MLFLOW SERVER
+# ============================================================
+mlflow:
+  # Enable local experiment tracking.
+  enabled: true
+
+  # Docker Compose exposes the local MLflow server on this address.
+  tracking_uri: "http://127.0.0.1:5000"
+
+  # All comparable LSTM runs are grouped under this experiment.
+  experiment_name: "flotation-lstm-experiments"
+
+  # Registry name used by promote_model.py.
+  registered_model_name: "flotation-lstm-soft-sensor"
+
+  # Readable alias assigned to the approved model version.
+  champion_alias: "champion"
+
+  # Store the selected Keras model in the MLflow run.
+  log_model: true
+
+# ============================================================
+# SIMPLE PORTFOLIO MONITORING SETTINGS
+# ============================================================
+monitoring:
+  # Maximum recent replay rows used for rolling RMSE status.
+  rolling_window_rows: 50
+
+  # Rolling RMSE at or below this multiple is labelled healthy.
+  healthy_rmse_multiplier: 1.25
+
+  # Rolling RMSE at or below this multiple is labelled warning.
+  warning_rmse_multiplier: 1.75

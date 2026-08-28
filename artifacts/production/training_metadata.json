@@ -1,0 +1,24 @@
+{
+  "project_name": "flotation-soft-sensor",
+  "model_name": "flotation-lstm-soft-sensor",
+  "model_type": "LSTM",
+  "lstm_units": [
+    30,
+    30,
+    30
+  ],
+  "sequence_length": 6,
+  "input_feature_count": 23,
+  "output_count": 2,
+  "maximum_epochs": 100,
+  "completed_epochs": 42,
+  "best_epoch": 27,
+  "best_validation_loss": 0.017717571929097176,
+  "training_loss": 0.020170671865344048,
+  "training_mae": 0.10133732855319977,
+  "validation_loss": 0.017717571929097176,
+  "validation_mae": 0.09646227955818176,
+  "training_duration_seconds": 100.15746070000023,
+  "random_seed": 42,
+  "mlflow_run_id": "cb016704b6074385984958d3e3a8f6c3"
+}

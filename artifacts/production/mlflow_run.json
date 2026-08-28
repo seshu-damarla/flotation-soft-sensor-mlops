@@ -1,0 +1,6 @@
+{
+  "run_id": "cb016704b6074385984958d3e3a8f6c3",
+  "experiment_name": "flotation-lstm-experiments",
+  "tracking_uri": "http://127.0.0.1:5000",
+  "model_artifact_path": "model"
+}

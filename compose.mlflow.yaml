@@ -1,0 +1,20 @@
+services:
+  mlflow:
+    # Build the local tracking-server image from this repository.
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.mlflow
+
+    # Give the container a readable name in Docker Desktop.
+    container_name: flotation-soft-sensor-mlflow
+
+    # Expose MLflow only on this computer, not on the local network.
+    ports:
+      - "127.0.0.1:5000:5000"
+
+    # Keep the SQLite database and artifacts outside the container.
+    volumes:
+      - ./mlflow-local:/mlflow-data
+
+    # Restart the service after Docker Desktop restarts unless it was stopped.
+    restart: unless-stopped

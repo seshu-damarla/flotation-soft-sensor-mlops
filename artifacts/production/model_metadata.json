@@ -1,0 +1,53 @@
+{
+  "project_name": "flotation-soft-sensor",
+  "model_name": "flotation-lstm-soft-sensor",
+  "model_version": "1.0.0",
+  "promotion_time_utc": "2026-08-28T04:40:53.088882+00:00",
+  "promotion_status": "champion",
+  "mlflow_run_id": "cb016704b6074385984958d3e3a8f6c3",
+  "mlflow": {
+    "status": "registered",
+    "tracking_uri": "http://127.0.0.1:5000",
+    "registered_model_name": "flotation-lstm-soft-sensor",
+    "registered_model_version": "2",
+    "champion_alias": "champion",
+    "model_uri": "runs:/cb016704b6074385984958d3e3a8f6c3/model"
+  },
+  "model_type": "LSTM",
+  "lstm_units": [
+    30,
+    30,
+    30
+  ],
+  "lookback_hours": 6,
+  "prediction_horizon_hours": 1,
+  "input_feature_count": 23,
+  "target_columns": [
+    "% Iron Concentrate",
+    "% Silica Concentrate"
+  ],
+  "training_best_epoch": 27,
+  "training_best_validation_loss": 0.017717571929097176,
+  "test_metrics": {
+    "iron_concentrate": {
+      "mae": 0.679227352142334,
+      "rmse": 0.8797950150425111,
+      "r2": 0.40284281969070435,
+      "bias": -0.211027592420578
+    },
+    "silica_concentrate": {
+      "mae": 0.5542134046554565,
+      "rmse": 0.7975748392344383,
+      "r2": 0.5663149356842041,
+      "bias": 0.27687588334083557
+    }
+  },
+  "monitoring": {
+    "rolling_window_rows": 50,
+    "healthy_rmse_multiplier": 1.25,
+    "warning_rmse_multiplier": 1.75
+  },
+  "public_dashboard_mode": "simulated real-time replay of held-out test predictions",
+  "public_host": "Streamlit Community Cloud",
+  "kubernetes_used": false
+}

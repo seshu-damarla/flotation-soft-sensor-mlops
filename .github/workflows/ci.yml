@@ -1,0 +1,55 @@
+name: Approach 1 CI
+
+# Run checks for every push and pull request.
+on:
+  push:
+  pull_request:
+
+jobs:
+  code-and-tests:
+    # Use a clean Linux machine supplied by GitHub Actions.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the repository into the CI machine.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Match the recommended local Python version.
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements-ci.txt
+
+      # Install only the lightweight packages required by CI.
+      - name: Install CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ci.txt
+
+      # Compile every source and test file to catch syntax errors.
+      - name: Compile Python files
+        run: |
+          python -m compileall -q src app tests
+
+      # Run repository tests. Data/model tests skip until those files exist.
+      - name: Run pytest
+        run: |
+          pytest
+
+  dashboard-container:
+    # Confirm that the lightweight employer-facing image can be built.
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build Streamlit dashboard image
+        run: |
+          docker build \
+            --file docker/Dockerfile.streamlit \
+            --tag flotation-soft-sensor-dashboard:ci \
+            .

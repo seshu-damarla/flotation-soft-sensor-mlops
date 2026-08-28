@@ -1,0 +1,131 @@
+{
+  "method": "training-window range profile",
+  "features": {
+    "% Iron Feed": {
+      "minimum": 43.37,
+      "maximum": 64.48,
+      "mean": 57.00621662438081,
+      "standard_deviation": 5.440001747551321
+    },
+    "% Silica Feed": {
+      "minimum": 3.85,
+      "maximum": 32.23,
+      "mean": 14.051255285731544,
+      "standard_deviation": 6.867105626329623
+    },
+    "Starch Flow": {
+      "minimum": 54.59548259,
+      "maximum": 6187.232444,
+      "mean": 2747.157044748468,
+      "standard_deviation": 977.4826405162293
+    },
+    "Amina Flow": {
+      "minimum": 242.927477,
+      "maximum": 736.5032754,
+      "mean": 487.74598822525064,
+      "standard_deviation": 82.45345341992169
+    },
+    "Ore Pulp Flow": {
+      "minimum": 377.101232,
+      "maximum": 417.9270852,
+      "mean": 400.3836442050743,
+      "standard_deviation": 3.5337957370343576
+    },
+    "Ore Pulp pH": {
+      "minimum": 8.773677262,
+      "maximum": 10.80737033,
+      "mean": 9.793880182158329,
+      "standard_deviation": 0.33224779298744345
+    },
+    "Ore Pulp Density": {
+      "minimum": 1.519925894,
+      "maximum": 1.818191,
+      "mean": 1.6761666429861664,
+      "standard_deviation": 0.06807304125585059
+    },
+    "Flotation Column 01 Air Flow": {
+      "minimum": 175.8855792,
+      "maximum": 309.2702424,
+      "mean": 276.4875167901716,
+      "standard_deviation": 31.286935819530914
+    },
+    "Flotation Column 02 Air Flow": {
+      "minimum": 178.3213033,
+      "maximum": 309.8877667,
+      "mean": 273.15911236282466,
+      "standard_deviation": 30.79739348956919
+    },
+    "Flotation Column 03 Air Flow": {
+      "minimum": 177.2026653,
+      "maximum": 300.9515333,
+      "mean": 276.77011201608076,
+      "standard_deviation": 30.480099785175163
+    },
+    "Flotation Column 04 Air Flow": {
+      "minimum": 293.4646093,
+      "maximum": 305.5966931,
+      "mean": 299.22999668353265,
+      "standard_deviation": 1.9180703828833947
+    },
+    "Flotation Column 05 Air Flow": {
+      "minimum": 287.056447,
+      "maximum": 306.4,
+      "mean": 300.2834797433974,
+      "standard_deviation": 2.8248467055133775
+    },
+    "Flotation Column 06 Air Flow": {
+      "minimum": 196.5120825,
+      "maximum": 313.8912233,
+      "mean": 286.48208573499454,
+      "standard_deviation": 22.870360272827618
+    },
+    "Flotation Column 07 Air Flow": {
+      "minimum": 199.7281222,
+      "maximum": 302.4350944,
+      "mean": 286.85104726481813,
+      "standard_deviation": 22.37054128200977
+    },
+    "Flotation Column 01 Level": {
+      "minimum": 181.9256228,
+      "maximum": 859.0250623,
+      "mean": 535.3106253052132,
+      "standard_deviation": 131.12431596123452
+    },
+    "Flotation Column 02 Level": {
+      "minimum": 227.9675078,
+      "maximum": 824.010625,
+      "mean": 533.413395027516,
+      "standard_deviation": 127.68248585562671
+    },
+    "Flotation Column 03 Level": {
+      "minimum": 135.2145058,
+      "maximum": 884.8406983,
+      "mean": 543.4680151959346,
+      "standard_deviation": 146.0829985563389
+    },
+    "Flotation Column 04 Level": {
+      "minimum": 165.7250576,
+      "maximum": 675.6319416,
+      "mean": 420.29882272061735,
+      "standard_deviation": 73.53211843567708
+    },
+    "Flotation Column 05 Level": {
+      "minimum": 214.7358942,
+      "maximum": 674.0681762,
+      "mean": 426.1147386709255,
+      "standard_deviation": 71.26861474759983
+    },
+    "Flotation Column 06 Level": {
+      "minimum": 203.7029259,
+      "maximum": 698.5058317,
+      "mean": 427.3791400470279,
+      "standard_deviation": 72.34872157890247
+    },
+    "Flotation Column 07 Level": {
+      "minimum": 188.943287,
+      "maximum": 655.5016027,
+      "mean": 421.3790651708892,
+      "standard_deviation": 69.20889829316327
+    }
+  }
+}

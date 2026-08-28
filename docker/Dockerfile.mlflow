@@ -1,0 +1,28 @@
+# Use the same simple Python version recommended for local development.
+FROM python:3.11-slim
+
+# Store the service files outside the Linux root directory.
+WORKDIR /mlflow-service
+
+# Copy the small MLflow-only dependency file first for Docker caching.
+COPY requirements-mlflow.txt ./requirements-mlflow.txt
+
+# Install MLflow without keeping pip's download cache.
+RUN pip install --no-cache-dir -r requirements-mlflow.txt
+
+# Create the directory that will be connected to the host computer.
+RUN mkdir -p /mlflow-data/artifacts
+
+# MLflow's browser interface and REST API use port 5000.
+EXPOSE 5000
+
+# Check whether the local server is responding.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"
+
+# Start one local MLflow Tracking Server.
+CMD ["mlflow", "server", \
+     "--host", "0.0.0.0", \
+     "--port", "5000", \
+     "--backend-store-uri", "sqlite:////mlflow-data/mlflow.db", \
+     "--artifacts-destination", "/mlflow-data/artifacts"]

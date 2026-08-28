@@ -1,0 +1,7 @@
+# Keep the public portfolio dashboard visually simple.
+[theme]
+base = "light"
+
+# Do not send local usage statistics during development.
+[browser]
+gatherUsageStats = false

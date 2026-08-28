@@ -1,0 +1,9 @@
+# Lightweight packages used by GitHub Actions.
+# TensorFlow and MLflow are tested through their separate Docker/local workflows.
+numpy>=1.26,<3
+pandas>=2.2,<3.1
+PyYAML==6.0.3
+scikit-learn>=1.8,<2
+joblib==1.5.3
+pytest==9.0.2
+plotly==6.5.2

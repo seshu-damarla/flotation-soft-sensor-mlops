@@ -1,0 +1,5 @@
+# Complete local Approach 1 environment.
+# Streamlit Community Cloud uses app/requirements.txt instead of this file.
+-r requirements-training.txt
+-r app/requirements.txt
+pytest==9.0.2

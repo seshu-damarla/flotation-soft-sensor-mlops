@@ -1,0 +1,32 @@
+{
+  "iron_concentrate": {
+    "mae": 0.679227352142334,
+    "rmse": 0.8797950150425111,
+    "r2": 0.40284281969070435,
+    "bias": -0.211027592420578
+  },
+  "silica_concentrate": {
+    "mae": 0.5542134046554565,
+    "rmse": 0.7975748392344383,
+    "r2": 0.5663149356842041,
+    "bias": 0.27687588334083557
+  },
+  "test_samples": 592,
+  "prediction_duration_seconds": 2.748348300001453,
+  "model_filename": "flotation_lstm.keras",
+  "evaluation_mode": "held-out chronological test split",
+  "persistence_baseline": {
+    "iron_concentrate": {
+      "mae": 0.5809629559516907,
+      "rmse": 0.8321594712582789,
+      "r2": 0.4657571315765381,
+      "bias": -0.0011990070343017578
+    },
+    "silica_concentrate": {
+      "mae": 0.46702703833580017,
+      "rmse": 0.7535216778659901,
+      "r2": 0.6129000186920166,
+      "bias": 0.00023648867500014603
+    }
+  }
+}

@@ -1,0 +1,39 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Local MLflow database and artifacts
+mlflow-local/
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Original data is local unless publication is permitted
+data/*.csv
+
+# Working artifacts are regenerated locally
+artifacts/*
+
+# Keep documentation files and the promoted public bundle structure
+!artifacts/README.md
+!artifacts/production/
+!artifacts/production/**
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment variables
+.streamlit/secrets.toml
+.env
+.env.*
