@@ -2,6 +2,13 @@
 
 ## Public Streamlit Community Cloud dashboard with local MLflow and Docker
 
+## Live Dashboard
+
+Public demonstration:
+
+https://industrial-flotation-soft-sensor.streamlit.app
+
+
 This repository implements an end-to-end portfolio project for predicting:
 
 - `% Iron Concentrate`
